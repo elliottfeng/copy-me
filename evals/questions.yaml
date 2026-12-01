@@ -1,0 +1,28 @@
+# 检索评测集：question → 期望命中的知识条目 id（空列表表示应拒答/无命中）。
+# 运行：python evals/run_eval.py
+- question: 你在微软 Azure 的主要工作是什么？
+  expected: [experience-microsoft]
+- question: 你在嘀嘀科技担任过什么职位？
+  expected: [experience-didi]
+- question: Vantage Global Prime 是做什么的？
+  expected: [experience-vantage]
+- question: 你在网鱼网咖做过什么？
+  expected: [experience-wangyu]
+- question: 你在迅销（优衣库母公司）负责哪些系统？
+  expected: [experience-fast-retailing]
+- question: 你的教育背景是什么？
+  expected: [education]
+- question: 你熟悉哪些技术栈？
+  expected: [skills]
+- question: 你平时有什么兴趣爱好？
+  expected: [interests]
+- question: Copy Me 是什么？
+  expected: [projects]
+- question: 怎么联系你？
+  expected: [contact]
+- question: 你在微软团队拿到过什么成绩？
+  expected: [experience-microsoft]
+- question: 你最喜欢的电影是什么？
+  expected: []
+- question: 你养宠物吗？
+  expected: []

@@ -28,7 +28,7 @@ class Settings:
 
     top_k: int = 4
     min_score: float = 0.25
-    temperature: float = 0.1
+    temperature: float = 0.6
     max_tokens: int = 800
     max_history_messages: int = 6
 
@@ -72,7 +72,7 @@ class Settings:
             embedding_api_key=str(pick("EMBEDDING_API_KEY", "") or ""),
             top_k=as_int("TOP_K", 4),
             min_score=as_float("MIN_SCORE", 0.25),
-            temperature=as_float("TEMPERATURE", 0.1),
+            temperature=as_float("TEMPERATURE", 0.6),
             max_tokens=as_int("MAX_TOKENS", 800),
             max_history_messages=as_int("MAX_HISTORY_MESSAGES", 6),
             contact_email=str(pick("CONTACT_EMAIL", DEFAULT_CONTACT_EMAIL) or DEFAULT_CONTACT_EMAIL),

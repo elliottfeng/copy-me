@@ -104,6 +104,7 @@ def render_sources(sources: list[dict]) -> None:
     if not sources:
         return
     with st.expander("参考知识"):
+        st.caption("回答会综合知识库中的相关条目；这里展示检索排序最高的几条。")
         for i, source in enumerate(sources, start=1):
             st.markdown(
                 f"**{i}. {source['title']}** · `{source['id']}` · 匹配度 {source['score']:.2f}"
@@ -140,36 +141,33 @@ def ask(question: str) -> None:
         except Exception:
             results = []
 
-        if not results:
-            response = fallback_text(settings)
-            st.markdown(response)
-        else:
-            messages = build_messages(question, prior_history, results, settings)
-            placeholder = st.empty()
-            chunks: list[str] = []
-            try:
-                for chunk in stream_answer(client, settings, messages):
-                    chunks.append(chunk)
-                    placeholder.markdown("".join(chunks) + "▌")
-                response = "".join(chunks).strip()
-                if not response:
-                    response = fallback_text(settings)
-                placeholder.markdown(response)
-            except Exception:
+        # 把完整知识库交给模型，检索结果只负责排序和“参考知识”展示。
+        messages = build_messages(question, prior_history, results, settings, entries)
+        placeholder = st.empty()
+        chunks: list[str] = []
+        try:
+            for chunk in stream_answer(client, settings, messages):
+                chunks.append(chunk)
+                placeholder.markdown("".join(chunks) + "▌")
+            response = "".join(chunks).strip()
+            if not response:
                 response = fallback_text(settings)
-                placeholder.markdown(response)
-                st.caption("模型暂时不可用，已返回兜底回复。")
+            placeholder.markdown(response)
+        except Exception:
+            response = fallback_text(settings)
+            placeholder.markdown(response)
+            st.caption("模型暂时不可用，已返回兜底回复。")
 
-            sources_payload = [
-                {
-                    "id": result.entry.id,
-                    "title": result.entry.title,
-                    "score": result.score,
-                    "snippet": result.snippet,
-                }
-                for result in results
-            ]
-            render_sources(sources_payload)
+        sources_payload = [
+            {
+                "id": result.entry.id,
+                "title": result.entry.title,
+                "score": result.score,
+                "snippet": result.snippet,
+            }
+            for result in results
+        ]
+        render_sources(sources_payload)
 
     st.session_state.history.append({"role": "user", "content": question})
     st.session_state.history.append(
@@ -181,7 +179,7 @@ with st.sidebar:
     st.markdown("### 冯宇洋 · Elliott Feng")
     st.caption(f"知识库条目：{len(entries)}")
     st.markdown(
-        "回答仅基于我的个人知识库；未记录的内容会明确说明。"
+        "回答会综合我的个人知识库；未记录的内容会明确说明。"
     )
     st.divider()
     st.markdown("**你可以试着问：**")

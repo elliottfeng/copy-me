@@ -26,7 +26,7 @@ class Settings:
     embedding_base_url: str = ""
     embedding_api_key: str = ""
 
-    top_k: int = 4
+    top_k: int = 8
     min_score: float = 0.25
     temperature: float = 0.6
     max_tokens: int = 800
@@ -70,7 +70,7 @@ class Settings:
             ),
             embedding_base_url=str(pick("EMBEDDING_BASE_URL", "") or ""),
             embedding_api_key=str(pick("EMBEDDING_API_KEY", "") or ""),
-            top_k=as_int("TOP_K", 4),
+            top_k=as_int("TOP_K", 8),
             min_score=as_float("MIN_SCORE", 0.25),
             temperature=as_float("TEMPERATURE", 0.6),
             max_tokens=as_int("MAX_TOKENS", 800),

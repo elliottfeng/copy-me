@@ -22,6 +22,20 @@
   expected: [contact]
 - question: 你在微软团队拿到过什么成绩？
   expected: [experience-microsoft]
+- question: 你为什么离开嘀嘀？
+  expected: [story-leaving-didi]
+- question: 你为什么离开微软？
+  expected: [story-leaving-microsoft]
+- question: 你为什么离开迅销？
+  expected: [story-leaving-fast-retailing]
+- question: 你了解 REST API 吗？
+  expected: [skills-rest-api, skills]
+- question: 你会数据库吗？
+  expected: [skills-database]
+- question: 你会 Shell 或 Python 脚本吗？
+  expected: [skills-scripting]
+- question: 你 Excel 用得怎么样？
+  expected: [skills-excel, skills]
 - question: 你最喜欢的电影是什么？
   expected: []
 - question: 你养宠物吗？
